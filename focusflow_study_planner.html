@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusFlow — Study Planner</title>
+<style>
+:root{--bg:#f5f6fb;--surface:#fff;--ink:#182033;--muted:#788198;--line:#e8ebf2;--primary:#6558e8;--primary2:#8b80ff;--green:#21a67a;--orange:#f39a45;--shadow:0 12px 35px rgba(31,40,76,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column}.brand{font-size:22px;font-weight:800;letter-spacing:-1px;padding:0 12px 35px}.brand span{color:var(--primary)}.nav-label{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#a2a9b8;padding:0 12px 12px}.nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;gap:13px;padding:12px;border-radius:11px;background:transparent;color:#69738a;text-align:left;font-weight:650}.nav button.active,.nav button:hover{background:#f0efff;color:var(--primary)}.nav .ico{font-size:18px;width:22px;text-align:center}.side-bottom{margin-top:auto;padding:15px 12px;color:var(--muted);font-size:12px}.main{max-width:1440px;width:100%;margin:auto;padding:30px 38px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.7px;text-transform:uppercase}.greeting h1{font-size:27px;letter-spacing:-.8px;margin:3px 0 0}.date-pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 15px;color:#687187;font-size:13px;font-weight:650}.hero{background:linear-gradient(115deg,#5549d9,#8175f3);color:white;border-radius:22px;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 35px #6558e82b;margin-bottom:23px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff26;border-radius:50%;right:10%;top:-120px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}.hero h2{font-size:22px;margin:4px 0}.hero p{margin:5px 0 0;color:#e0ddff}.hero-stat{text-align:right;z-index:1}.hero-stat strong{display:block;font-size:32px}.hero-stat span{font-size:12px;color:#e0ddff}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.85fr);gap:22px}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.card h3{font-size:16px;margin:0;letter-spacing:-.2px}.sub{font-size:12px;color:var(--muted)}.timer-card{text-align:center;padding:25px}.mode-tabs{display:inline-flex;background:#f2f3f8;padding:4px;border-radius:10px;gap:3px}.mode-tabs button{padding:8px 14px;border-radius:8px;background:transparent;color:#7d8598;font-size:12px;font-weight:750}.mode-tabs button.active{background:white;color:var(--primary);box-shadow:0 2px 7px #20264a12}.timer-wrap{width:220px;height:220px;margin:23px auto 15px;position:relative;display:grid;place-items:center}.timer-wrap svg{position:absolute;inset:0;transform:rotate(-90deg)}.timer-track{fill:none;stroke:#eeeef7;stroke-width:8}.timer-progress{fill:none;stroke:var(--primary);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .4s}.timer-text{position:relative}.time{font-size:47px;font-weight:780;letter-spacing:-2px;font-variant-numeric:tabular-nums}.timer-caption{font-size:12px;color:var(--muted);margin-top:0}.timer-actions{display:flex;justify-content:center;gap:10px}.primary{background:var(--primary);color:white;padding:11px 23px;border-radius:10px;font-weight:750;box-shadow:0 5px 12px #6558e83b}.secondary{background:#f0efff;color:var(--primary);padding:11px 18px;border-radius:10px;font-weight:700}.task-card{margin-top:22px}.add-task{display:flex;gap:8px}.add-task input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none}.add-task input:focus{border-color:var(--primary)}.add-task button{background:var(--primary);color:#fff;border-radius:9px;padding:0 15px;font-weight:700}.task-list{display:grid;gap:9px;margin-top:16px}.task{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:10px}.task input{accent-color:var(--primary);width:16px;height:16px}.task span{flex:1;font-size:13px}.task.done span{text-decoration:line-through;color:#a0a7b5}.delete{background:transparent;color:#a5adbb;font-size:17px;padding:0 3px}.delete:hover{color:#d45b69}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:15px;border-radius:13px;background:#f8f8fc}.stat .symbol{font-size:17px}.stat strong{display:block;font-size:24px;margin:4px 0 0}.stat small{color:var(--muted);font-size:11px}.chart{height:165px;display:flex;align-items:end;gap:12px;padding:13px 3px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(26px,75%);height:var(--h);min-height:5px;background:#dcd9ff;border-radius:6px 6px 2px 2px;position:relative}.bar.today{background:var(--primary)}.bar-col small{font-size:10px;color:#9299aa}.chart-note{font-size:11px;color:var(--muted);margin-top:10px}.right-col{display:grid;gap:22px;align-content:start}.goal{display:flex;align-items:center;gap:14px}.goal-ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 68%,#e8f3ef 68%)}.goal-ring:before{content:"";width:48px;height:48px;background:white;border-radius:50%;grid-area:1/1}.goal-ring b{z-index:1;grid-area:1/1;font-size:12px}.goal p{margin:2px 0;color:var(--muted);font-size:12px}.goal strong{font-size:14px}.tip{background:#fff8ed;border:1px solid #ffedd3;border-radius:13px;padding:15px;color:#8d5a21;font-size:12px}.tip strong{display:block;margin-bottom:4px;font-size:13px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#20263a;color:#fff;padding:11px 17px;border-radius:10px;font-size:13px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:13px 18px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:20px}.brand{padding:0;font-size:19px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.main{padding:23px 18px 40px}.grid{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.hero{padding:23px}}@media(max-width:560px){.sidebar{display:block}.brand{margin-bottom:10px}.nav button{font-size:12px}.nav .ico{display:none}.topbar{align-items:flex-start}.greeting h1{font-size:22px}.date-pill{font-size:11px;padding:8px}.hero{padding:20px}.hero h2{font-size:18px}.hero-stat strong{font-size:25px}.right-col{grid-template-columns:1fr}.timer-wrap{width:195px;height:195px}.timer-wrap svg{width:195px;height:195px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">focus<span>flow.</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active"><span class="ico">◫</span> Overview</button>
+    <button id="focusNav"><span class="ico">◷</span> Focus timer</button>
+    <button id="tasksNav"><span class="ico">☷</span> My tasks</button>
+    <button id="statsNav"><span class="ico">▥</span> Analytics</button>
+  </nav>
+  <div class="side-bottom">Small steps. Deep focus.<br>© 2026 FocusFlow</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="greeting"><div class="eyebrow">YOUR STUDY SPACE</div><h1>Good morning, Alex 👋</h1></div>
+    <div class="date-pill" id="todayDate"></div>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow" style="color:#dedbff">YOUR DAILY PROGRESS</div><h2>Make today count.</h2><p>One focused session at a time.</p></div>
+    <div class="hero-stat"><strong id="heroMinutes">0 min</strong><span>focused today</span></div>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+      <section class="card timer-card" id="timerSection">
+        <div class="card-head"><h3>Focus session</h3><span class="sub">POMODORO TIMER</span></div>
+        <div class="mode-tabs">
+          <button class="active" data-mode="focus">Focus · 25m</button>
+          <button data-mode="short">Short break · 5m</button>
+          <button data-mode="long">Long break · 15m</button>
+        </div>
+        <div class="timer-wrap">
+          <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="timer-track" cx="110" cy="110" r="99"/><circle class="timer-progress" id="progressRing" cx="110" cy="110" r="99"/></svg>
+          <div class="timer-text"><div class="time" id="timer">25:00</div><div class="timer-caption" id="timerCaption">Ready when you are</div></div>
+        </div>
+        <div class="timer-actions"><button class="primary" id="startBtn">Start focus</button><button class="secondary" id="resetBtn">Reset</button></div>
+        <div class="sub" style="margin-top:15px">Stay present. Your next break is closer than you think.</div>
+      </section>
+      <section class="card task-card" id="taskSection">
+        <div class="card-head"><h3>Today's tasks</h3><span class="sub" id="taskCount">0 tasks</span></div>
+        <form class="add-task" id="taskForm"><input id="taskInput" maxlength="90" placeholder="What do you need to study?" autocomplete="off"><button type="submit">+ Add</button></form>
+        <div class="task-list" id="taskList"></div>
+      </section>
+    </div>
+    <div class="right-col">
+      <section class="card" id="statsSection">
+        <div class="card-head"><h3>Study overview</h3><span class="sub">TODAY</span></div>
+        <div class="stats">
+          <div class="stat"><span class="symbol">⏱️</span><strong id="focusSessions">0</strong><small>Focus sessions</small></div>
+          <div class="stat"><span class="symbol">🎯</span><strong id="completedTasks">0</strong><small>Tasks completed</small></div>
+          <div class="stat"><span class="symbol">🔥</span><strong id="streak">1 day</strong><small>Keep your rhythm</small></div>
+          <div class="stat"><span class="symbol">☕</span><strong id="breaks">0</strong><small>Breaks taken</small></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h3>Weekly focus</h3><span class="sub">MINUTES</span></div>
+        <div class="chart" id="weeklyChart"></div>
+        <div class="chart-note">Your focus time is tracked on this device during this demo.</div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h3>Daily goal</h3><span class="sub">2 HOURS</span></div>
+        <div class="goal"><div class="goal-ring"><b id="goalPercent">0%</b></div><div><strong id="goalText">0 of 120 min</strong><p>You're building momentum.</p></div></div>
+      </section>
+      <div class="tip"><strong>💡 Focus tip</strong>Put your phone away and choose one clear task before starting your next session.</div>
+    </div>
+  </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const modes={focus:25*60,short:5*60,long:15*60};
+let mode='focus',remaining=modes.focus,total=modes.focus,running=false,interval=null;
+let focusedSeconds=0,sessions=0,breaks=0;
+const $=id=>document.getElementById(id);
+const ring=$('progressRing'),circ=2*Math.PI*99;
+ring.style.strokeDasharray=circ;ring.style.strokeDashoffset=0;
+function renderTimer(){const m=Math.floor(remaining/60),s=remaining%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');ring.style.strokeDashoffset=circ*(1-remaining/total);$('timerCaption').textContent=running?'Stay in the zone':remaining===total?'Ready when you are':'Paused';$('startBtn').textContent=running?'Pause':remaining===total?'Start '+(mode==='focus'?'focus':'break'):'Resume'}
+function chooseMode(next){pauseTimer();mode=next;total=modes[mode];remaining=total;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));renderTimer()}
+function pauseTimer(){running=false;if(interval)clearInterval(interval);interval=null;renderTimer()}
+function finishTimer(){pauseTimer();if(mode==='focus'){sessions++;showToast('Focus session complete. Take a well-earned break!')}else{breaks++;showToast('Break complete. Ready to focus?')}updateStats();chooseMode(mode==='focus'?'short':'focus')}
+$('startBtn').addEventListener('click',()=>{if(running){pauseTimer();return}running=true;$('timerCaption').textContent='Stay in the zone';renderTimer();interval=setInterval(()=>{remaining--;if(mode==='focus')focusedSeconds++;updateStats();if(remaining<=0)finishTimer();else renderTimer()},1000)});
+$('resetBtn').addEventListener('click',()=>{pauseTimer();remaining=total;renderTimer()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>chooseMode(b.dataset.mode)));
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+let tasks=[{text:'Review lecture notes',done:false},{text:'Complete practice questions',done:false},{text:'Read one chapter',done:true}];
+function renderTasks(){const list=$('taskList');list.innerHTML='';tasks.forEach((task,i)=>{const row=document.createElement('label');row.className='task'+(task.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.addEventListener('change',()=>{tasks[i].done=check.checked;renderTasks();updateStats()});const span=document.createElement('span');span.textContent=task.text;const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.setAttribute('aria-label','Delete task');del.addEventListener('click',()=>{tasks.splice(i,1);renderTasks();updateStats()});row.append(check,span,del);list.append(row)});$('taskCount').textContent=tasks.length+' task'+(tasks.length===1?'':'s');}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const input=$('taskInput'),value=input.value.trim();if(!value)return;tasks.unshift({text:value,done:false});input.value='';renderTasks();updateStats();showToast('Task added')});
+function updateStats(){const mins=Math.floor(focusedSeconds/60);$('heroMinutes').textContent=mins+' min';$('focusSessions').textContent=sessions;$('completedTasks').textContent=tasks.filter(t=>t.done).length;$('breaks').textContent=breaks;const pct=Math.min(100,Math.round(mins/120*100));$('goalPercent').textContent=pct+'%';$('goalText').textContent=mins+' of 120 min';document.querySelector('.goal-ring').style.background=`conic-gradient(var(--green) 0 ${pct}%,#e8f3ef ${pct}% 100%)`;const values=[18,42,30,55,38,mins,0];$('weeklyChart').innerHTML='';values.forEach((v,i)=>{const col=document.createElement('div');col.className='bar-col';const bar=document.createElement('div');bar.className='bar'+(i===5?' today':'');bar.style.setProperty('--h',Math.max(4,Math.min(100,v/70*100))+'%');bar.title=v+' minutes';const label=document.createElement('small');label.textContent=['M','T','W','T','F','S','S'][i];col.append(bar,label);$('weeklyChart').append(col)})}
+$('todayDate').textContent=new Intl.DateTimeFormat('en',{weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(new Date());
+$('focusNav').onclick=()=> $('timerSection').scrollIntoView({behavior:'smooth'});$('tasksNav').onclick=()=> $('taskSection').scrollIntoView({behavior:'smooth'});$('statsNav').onclick=()=> $('statsSection').scrollIntoView({behavior:'smooth'});
+renderTimer();renderTasks();updateStats();
+</script>
+</body>
+</html>
